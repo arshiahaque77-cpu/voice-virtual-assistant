@@ -5,15 +5,21 @@ from tts import speak
 
 def main() -> None:
     history: list[dict[str, str]] = []
-    print("Voice Virtual Assistant ready. Type a message, 'audio:<path>', or 'exit'.")
+    print("Voice Virtual Assistant (mock mode by default). Type a message, 'audio:<path>', '/reset', or 'exit'.")
 
     while True:
         user_input = input("\nYou: ").strip()
         if not user_input:
             continue
-        if user_input.lower() in {"exit", "quit"}:
+
+        cmd = user_input.lower()
+        if cmd in {"exit", "quit"}:
             print("Goodbye.")
             break
+        if cmd == "/reset":
+            history.clear()
+            print("Conversation history cleared.")
+            continue
 
         if user_input.startswith("audio:"):
             audio_path = user_input.removeprefix("audio:").strip()
